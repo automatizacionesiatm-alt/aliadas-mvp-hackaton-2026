@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fase 4 · El MVP (Mapa: El valor, el camino y las piezas) — Hackatón Diciembre 2026 | Aliadas</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --border: #E5DCD0;
+      --text: #3B2832;
+      --text-muted: #6C5861;
+      --primary: #633D4E;
+      --primary-dark: #4A2B39;
+      --primary-light: #F5ECEF;
+      --gold: #C69853;
+      --gold-dark: #A67B3A;
+      --gold-light: #FBF4E8;
+      --accent: #4E7A65;
+      --accent-light: #ECF4F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(99, 61, 78, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-wordmark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-phase {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #DFCCD3;
+    }
+
+    .badge-points {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1px solid #EBD7B7;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #4A2B39 0%, #633D4E 65%, #764A5D 100%);
+      color: #FAF6F0;
+      border-radius: 20px;
+      padding: 36px 32px;
+      margin-bottom: 24px;
+      border: 1px solid #533140;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #E8C488;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.22;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      color: #F2E8EC;
+      max-width: 790px;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: rgba(250, 246, 240, 0.09);
+      border: 1px solid rgba(232, 196, 136, 0.28);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .kpi-card .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #F7DDA9;
+      line-height: 1.2;
+    }
+
+    .kpi-card .kpi-lbl {
+      font-size: 0.78rem;
+      color: #F2E8EC;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 18px rgba(99, 61, 78, 0.04);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #DFCCD3;
+    }
+
+    .section-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.28rem;
+      font-weight: 400;
+      color: var(--primary-dark);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .pillar-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .pillar-box.gold { border-top-color: var(--gold); }
+    .pillar-box.sage { border-top-color: var(--accent); }
+
+    .pillar-box h3 {
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .pillar-box p, .pillar-box li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .pillar-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .pillar-box li { margin-bottom: 5px; }
+
+    .flow-steps {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .step-btn {
+      flex: 1;
+      min-width: 150px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .step-btn.active {
+      background: var(--primary);
+      color: #FAF6F0;
+      border-color: var(--primary);
+    }
+
+    .step-btn small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    .step-btn strong {
+      font-size: 0.9rem;
+      display: block;
+    }
+
+    .step-detail {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .step-detail.active { display: block; }
+
+    .step-detail h4 {
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .step-detail p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .tech-tag {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .st-ok { background: var(--accent-light); color: var(--accent); border: 1px solid #C6DFD3; }
+    .st-next { background: var(--gold-light); color: var(--gold-dark); border: 1px solid #EBD7B7; }
+
+    .readme-box {
+      background: #2A1921;
+      color: #F2E8EC;
+      border-radius: 14px;
+      padding: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin-top: 12px;
+      border: 1px solid #4A2B39;
+    }
+
+    .btn-action {
+      background: var(--primary);
+      color: #FAF6F0;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-action:hover { background: var(--primary-dark); }
+
+    .jury-note {
+      background: var(--primary-dark);
+      color: #FAF6F0;
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 24px;
+      border: 1px solid #3C212D;
+    }
+
+    .jury-note-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .jury-note-head span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #E8C488;
+      font-weight: 700;
+    }
+
+    .btn-copy {
+      background: rgba(250, 246, 240, 0.14);
+      color: #FAF6F0;
+      border: 1px solid rgba(232, 196, 136, 0.35);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: rgba(250, 246, 240, 0.24); }
+
+    .jury-note p {
+      font-size: 0.9rem;
+      color: #F2E8EC;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-lockup" aria-label="Logo Aliadas">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 53L29.5 13" stroke="#633D4E" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M30.5 13L45 53" stroke="#C69853" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M16.5 41.5C23.5 35.5 34.5 34.5 46.5 37.5" stroke="#C69853" stroke-width="5.2" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-wordmark">Aliadas</span>
+        </div>
+        <div class="brand-divider"></div>
+        <div class="brand-sub">
+          <strong style="color:var(--primary); display:block;">Soluciones B2B</strong>
+          <span>Hackatón Diciembre 2026</span>
+        </div>
+      </div>
+
+      <div class="badge-group">
+        <span class="badge badge-phase">FASE 4 · El MVP y Mapa Técnico</span>
+        <span class="badge badge-points">50 / 100 Puntos</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="hero-eyebrow">Producto Publicado + Repositorio GitHub · Arquitectura Multi-Sector</span>
+      <h1>El Mapa del MVP: El Valor, El Camino y Las Piezas</h1>
+      <p>
+        Aplicación web y móvil operativa para micro-distribuidoras y agentes comerciales: automatiza los recordatorios semanales por ruta, convierte mensajes de WhatsApp en pedidos estructurados con IA y genera propuestas comerciales PDF en 1 minuto, con instancia limpia lista para cualquier sector.
+      </p>
+
+      <div class="hero-kpis">
+        <div class="kpi-card">
+          <div class="kpi-val">595 SKUs</div>
+          <div class="kpi-lbl">Catálogo real cargado con fotos, formatos e IVA</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">54 Clientes</div>
+          <div class="kpi-lbl">42 activos + 12 captación distribuidos en 5 rutas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">2 Modos</div>
+          <div class="kpi-lbl">Piloto real + Plantilla limpia multi-sector</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">&lt; 45 €/mes</div>
+          <div class="kpi-lbl">Coste total de despliegue nube en producción</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Mapa de Producto: El Valor, El Camino y Las Piezas</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="pillar-box">
+          <h3>1. El Valor (Qué gana el cliente)</h3>
+          <ul>
+            <li><strong>Cero pedidos olvidados:</strong> control visual de qué clientes tocan cada día de ruta y envío automático de recordatorios.</li>
+            <li><strong>Ahorro de +6h/semana:</strong> la IA traduce mensajes libres de WhatsApp a cajas, kilos/unidades e IVA en 1 clic.</li>
+            <li><strong>Venta visual inmediata:</strong> propuestas PDF con marca y fotos generadas en 60 segundos desde el móvil.</li>
+            <li><strong>Cero fricción ERP:</strong> se alimenta del Excel de FactuSOL/Sage sin cambiar su programa contable.</li>
+          </ul>
+        </div>
+
+        <div class="pillar-box gold">
+          <h3>2. El Camino (Flujo de extremo a extremo)</h3>
+          <ul>
+            <li><strong>Paso 1 · Carga:</strong> Importación del Excel/CSV de catálogo y rutas (o modo limpio multi-sector).</li>
+            <li><strong>Paso 2 · Activación:</strong> El panel "Esta semana" marca a quién toca pedir hoy y dispara recordatorios.</li>
+            <li><strong>Paso 3 · Captura IA:</strong> El cliente responde por WhatsApp y la IA monta el borrador de pedido.</li>
+            <li><strong>Paso 4 · Validación y Reparto:</strong> Revisión en 1 clic, exportación a ERP y hoja de reparto diaria.</li>
+          </ul>
+        </div>
+
+        <div class="pillar-box sage">
+          <h3>3. Las Piezas (Arquitectura técnica)</h3>
+          <ul>
+            <li><strong>Frontend Responsive:</strong> Interfaz única adaptada a escritorio (gestión) y móvil (ruta/fotos).</li>
+            <li><strong>Motor de Catálogo y CRM:</strong> Gestión de SKUs, formatos caja/kg/ud, permisos RGPD y rutas.</li>
+            <li><strong>Bandeja WhatsApp + Parser IA:</strong> Webhook Meta Cloud API + LLM mapeado contra catálogo real.</li>
+            <li><strong>Motor Documental PDF:</strong> Renderizado instantáneo de hojas de carga y propuestas comerciales.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Explora "El Camino" paso a paso (Pantallas y lógica funcional)</h2>
+      </div>
+
+      <div class="flow-steps">
+        <button class="step-btn active" onclick="openStep(event, 'st-1')">
+          <small>Paso 1 · Lunes 08:00</small>
+          <strong>Control "Esta semana"</strong>
+        </button>
+        <button class="step-btn" onclick="openStep(event, 'st-2')">
+          <small>Paso 2 · Avisos</small>
+          <strong>Motor WhatsApp API</strong>
+        </button>
+        <button class="step-btn" onclick="openStep(event, 'st-3')">
+          <small>Paso 3 · Recepción IA</small>
+          <strong>Bandeja y Validación</strong>
+        </button>
+        <button class="step-btn" onclick="openStep(event, 'st-4')">
+          <small>Paso 4 · Venta &amp; Ruta</small>
+          <strong>Propuestas PDF y Reparto</strong>
+        </button>
+      </div>
+
+      <div id="st-1" class="step-detail active">
+        <h4>Panel operativo "Esta semana" y CRM por rutas</h4>
+        <p>
+          El distribuidor visualiza los 42 clientes activos filtrados por día de la semana (Lunes a Domingo) y ruta de reparto (Rutas 1 a 5). Cada ficha muestra su estado en tiempo real: <em>Pendiente de recordatorio, Pedido recibido, Pendiente de validar, No pide o Sin respuesta</em>. Desde el móvil en almacén puede completar fotos o precios pendientes con los filtros rápidos «Sin foto» y «Sin precio».
+        </p>
+        <span class="tech-tag">Filtro por Ruta y Día</span>
+        <span class="tech-tag">Estado en Tiempo Real</span>
+        <span class="tech-tag">Edición Móvil de Catálogo</span>
+      </div>
+
+      <div id="st-2" class="step-detail">
+        <h4>Motor de recordatorios y avisos automatizados (Meta Cloud API)</h4>
+        <p>
+          El sistema prepara los mensajes de recordatorio para los clientes a los que les toca ruta hoy (respetando el registro de permisos RGPD de cada cliente) y previsualiza los envíos previstos antes de dispararlos: recordatorio de pedido, pedido registrado, en reparto y ventana estimada de entrega.
+        </p>
+        <span class="tech-tag">WhatsApp Business Cloud API</span>
+        <span class="tech-tag">Control Permisos RGPD</span>
+        <span class="tech-tag">Plantillas Aprobadas Meta</span>
+      </div>
+
+      <div id="st-3" class="step-detail">
+        <h4>Bandeja WhatsApp con IA de estructuración de pedidos</h4>
+        <p>
+          Cuando un cliente escribe en lenguaje natural (ej. <em>"Hola, para el jueves: 2 cajas de magdalena casera gimar y 3 cajas de bizcochadas caseras"</em>), el parser IA identifica las referencias exactas del catálogo, convierte las cajas a kilos o unidades según la ficha del producto, aplica el IVA correspondiente y calcula el importe total listo para validar con un clic.
+        </p>
+        <span class="tech-tag">LLM Catalog Matching</span>
+        <span class="tech-tag">Conversión Cajas → Kg/Ud</span>
+        <span class="tech-tag">Validación en 1 Clic</span>
+      </div>
+
+      <div id="st-4" class="step-detail">
+        <h4>Generador de Propuestas PDF y Hoja de Reparto</h4>
+        <p>
+          Con los pedidos validados se genera automáticamente la <strong>Hoja de Reparto</strong> agrupada por ruta. Además, para captar nuevos clientes o impulsar referencias, el comercial selecciona 4–6 productos del catálogo y genera en 1 minuto un <strong>PDF comercial personalizado</strong> con el logotipo del distribuidor, fotos, precios y formato de caja listo para enviar por WhatsApp.
+        </p>
+        <span class="tech-tag">Renderizado PDF Dinámico</span>
+        <span class="tech-tag">Exportación CSV/Excel ERP</span>
+        <span class="tech-tag">Plantilla Limpia Multi-Sector</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Desglose de piezas técnicas y checklist de producción</h2>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Pieza de Arquitectura</th>
+            <th>Tecnología / Implementación</th>
+            <th>Estado MVP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Frontend Web &amp; Móvil (PWA/Responsive)</strong></td>
+            <td>Interfaz única adaptada a escritorio y móvil; vistas de Panel, Esta semana, Bandeja, CRM, Catálogo y Rutas.</td>
+            <td><span class="status-pill st-ok">100% Operativo</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Base de Datos Multi-Tenant &amp; Seed Limpio</strong></td>
+            <td>Esquema desacoplado con instancia piloto (<em>Dulces Soluciones</em>) + plantilla limpia sin datos para herramientas, bebidas y suministros.</td>
+            <td><span class="status-pill st-ok">Operativo + Cloud Sync</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Motor IA de Parseo de Pedidos</strong></td>
+            <td>Extracción estructurada desde texto libre WhatsApp contra catálogo real, conversión de formatos (caja/kg/ud) y cálculo de IVA.</td>
+            <td><span class="status-pill st-ok">Operativo</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. Generador Documental PDF</strong></td>
+            <td>Creación instantánea de propuestas comerciales con marca y fotos + hoja de reparto diaria por ruta.</td>
+            <td><span class="status-pill st-ok">Operativo</span></td>
+          </tr>
+          <tr>
+            <td><strong>5. Conector WhatsApp Business API &amp; FactuSOL</strong></td>
+            <td>Webhook de entrada/salida real con número verificado en Meta y volcado definitivo de tarifas/IVA desde FactuSOL.</td>
+            <td><span class="status-pill st-next">Paso a Producción</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="jury-note">
+      <div class="jury-note-head">
+        <span>Nota recomendada para copiar en la entrega de la Fase 4</span>
+        <button class="btn-copy" onclick="copyText('note-text', this)">Copiar nota</button>
+      </div>
+      <p id="note-text">
+        "Entrego la Fase 4 (El MVP) de Aliadas junto con el enlace al repositorio en GitHub y el mapa completo del producto (El Valor, El Camino y Las Piezas). El sistema está operativo con datos reales de nuestro primer cliente piloto (595 productos, 54 clientes y 5 rutas semanales), incluyendo bandeja WhatsApp con parseo de pedidos por IA, control semanal de rutas, catálogo móvil y generador de propuestas PDF en 1 minuto, además de la versión base limpia lista para desplegar en otros sectores (herramientas, bebidas y suministros)."
+      </p>
+    </div>
+
+    <footer>
+      Aliadas · Documento de entrega Fase 4 · Hackatón Diciembre 2026
+    </footer>
+  </div>
+
+  <script>
+    function openStep(evt, stepId) {
+      document.querySelectorAll('.step-detail').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(stepId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    function copyText(elId, btn) {
+      const txt = document.getElementById(elId).innerText.replace(/^"|"$/g, '');
+      navigator.clipboard.writeText(txt).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => btn.textContent = orig, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
