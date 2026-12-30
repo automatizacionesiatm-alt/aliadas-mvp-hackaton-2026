@@ -1,0 +1,1 @@
+# aliadas-mvp-hackaton-2026
